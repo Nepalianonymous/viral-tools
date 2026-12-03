@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💰 Profit / Loss Calculator (Crypto & Stocks) — Viral Tools by DJ Neshan</title>
+<meta name="description" content="Your profit or loss and % change for a simple buy → sell trade.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#070b16;color:#e8e8f0;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 40px}
+a.back{color:#247bff;text-decoration:none;font-size:14px}
+a.back:hover{text-decoration:underline}
+h1{font-size:28px;margin:18px 0 6px;background:linear-gradient(90deg,#247bff,#ff354f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+p.desc{color:#b9b9cc;font-size:15px;line-height:1.6;margin:0 0 8px}
+.card{background:#0d1226;border:1px solid #1c2447;border-radius:14px;padding:20px;margin:18px 0}
+label{display:block;font-size:13px;color:#9a9ab0;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #2a3566;background:#070b16;color:#fff;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid #247bff;border-color:#247bff}
+button{width:100%;padding:13px;margin-top:16px;border:0;border-radius:8px;background:linear-gradient(90deg,#247bff,#ff354f);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+.o{background:#070b16;border:1px dashed #2a3566;border-radius:8px;padding:13px;margin-top:14px;font-size:15px;line-height:1.7;white-space:pre-line;word-break:break-word;min-height:24px}
+footer{text-align:center;color:#8a8aa0;font-size:13px;margin-top:28px;line-height:1.7}
+footer a{color:#247bff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← All Tools</a>
+<h1>💰 Profit / Loss Calculator (Crypto & Stocks)</h1>
+<p class="desc">Your profit or loss and % change for a simple buy → sell trade.</p>
+<div class="card">
+<label>Buy price</label><input id="d1" type="number" value="100" step="any">
+<label>Sell price</label><input id="d2" type="number" value="120" step="any">
+<label>Quantity / coins / shares</label><input id="d3" type="number" value="10" step="any">
+<button onclick="f4()">Calculate Profit / Loss</button><div class="o" id="o4">Result will appear here.</div>
+</div>
+<p class="desc" style="font-size:13px">⚠️ Disclaimer: These tools are for education only and are not financial advice. Trading forex, crypto and stocks carries high risk. Always do your own research.</p>
+<footer>Powered by DJ Neshan · <a href="https://neshanrai.blogspot.com">neshanrai.blogspot.com</a></footer>
+</div>
+<script>
+function N(i){var v=parseFloat(document.getElementById(i).value);return isNaN(v)?0:v}
+function F(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function f4(){var b=N('d1'),s=N('d2'),q=N('d3'),o=document.getElementById('o4');if(b<=0||q<=0){o.textContent='Please enter valid buy price and quantity.';return}var pl=(s-b)*q,pc=(s-b)/b*100;o.textContent='Invested: $'+F(b*q)+'\nFinal value: $'+F(s*q)+'\n'+(pl>=0?'Profit: +$'+F(pl):'Loss: -$'+F(Math.abs(pl)))+' ('+(pc>=0?'+':'')+pc.toFixed(2)+'%)'}
+</script>
+</body>
+</html>

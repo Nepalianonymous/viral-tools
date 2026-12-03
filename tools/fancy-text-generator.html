@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Fancy Text Generator — Viral Tools by DJ Neshan</title>
+<meta name="description" content="Turn normal text into stylish Unicode text for bios & captions.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#070b16;color:#e8e8f0;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 40px}
+a.back{color:#247bff;text-decoration:none;font-size:14px}
+a.back:hover{text-decoration:underline}
+h1{font-size:28px;margin:18px 0 6px;background:linear-gradient(90deg,#247bff,#ff354f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+p.desc{color:#b9b9cc;font-size:15px;line-height:1.6;margin:0 0 8px}
+.card{background:#0d1226;border:1px solid #1c2447;border-radius:14px;padding:20px;margin:18px 0}
+label{display:block;font-size:13px;color:#9a9ab0;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #2a3566;background:#070b16;color:#fff;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid #247bff;border-color:#247bff}
+button{width:100%;padding:13px;margin-top:16px;border:0;border-radius:8px;background:linear-gradient(90deg,#247bff,#ff354f);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+.o{background:#070b16;border:1px dashed #2a3566;border-radius:8px;padding:13px;margin-top:14px;font-size:15px;line-height:1.7;white-space:pre-line;word-break:break-word;min-height:24px}
+footer{text-align:center;color:#8a8aa0;font-size:13px;margin-top:28px;line-height:1.7}
+footer a{color:#247bff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← All Tools</a>
+<h1>✨ Fancy Text Generator</h1>
+<p class="desc">Turn normal text into stylish Unicode text for bios & captions.</p>
+<div class="card">
+<label>Your text</label><input id="f1" type="text" value="Vdjneshan">
+<button onclick="vf()">Generate Fancy Text</button><div class="o" id="of">Result will appear here.</div>
+</div>
+
+<footer>Powered by DJ Neshan · <a href="https://neshanrai.blogspot.com">neshanrai.blogspot.com</a></footer>
+</div>
+<script>
+function G(i){return document.getElementById(i).value.trim()}
+function vf(){var t=G('f1');var o=document.getElementById('of');if(!t){o.textContent='Please type some text.';return}function map(s,up,low){var r='';for(var i=0;i<s.length;i++){var c=s[i];if(c>='A'&&c<='Z')r+=String.fromCodePoint(up+c.charCodeAt(0)-65);else if(c>='a'&&c<='z')r+=String.fromCodePoint(low+c.charCodeAt(0)-97);else r+=c}return r}o.textContent='Bold: '+map(t,0x1D400,0x1D41A)+'\nScript: '+map(t,0x1D49C,0x1D4B6)+'\nDouble: '+map(t,0x1D538,0x1D552)+'\nMono: '+map(t,0x1D670,0x1D68A)}
+</script>
+</body>
+</html>

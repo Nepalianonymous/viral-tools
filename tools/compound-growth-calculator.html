@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📈 Compound Growth Calculator — Viral Tools by DJ Neshan</title>
+<meta name="description" content="See how small steady growth compounds over time. (Illustration only — real trading returns are never guaranteed.)">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#070b16;color:#e8e8f0;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 40px}
+a.back{color:#247bff;text-decoration:none;font-size:14px}
+a.back:hover{text-decoration:underline}
+h1{font-size:28px;margin:18px 0 6px;background:linear-gradient(90deg,#247bff,#ff354f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+p.desc{color:#b9b9cc;font-size:15px;line-height:1.6;margin:0 0 8px}
+.card{background:#0d1226;border:1px solid #1c2447;border-radius:14px;padding:20px;margin:18px 0}
+label{display:block;font-size:13px;color:#9a9ab0;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #2a3566;background:#070b16;color:#fff;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid #247bff;border-color:#247bff}
+button{width:100%;padding:13px;margin-top:16px;border:0;border-radius:8px;background:linear-gradient(90deg,#247bff,#ff354f);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+.o{background:#070b16;border:1px dashed #2a3566;border-radius:8px;padding:13px;margin-top:14px;font-size:15px;line-height:1.7;white-space:pre-line;word-break:break-word;min-height:24px}
+footer{text-align:center;color:#8a8aa0;font-size:13px;margin-top:28px;line-height:1.7}
+footer a{color:#247bff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← All Tools</a>
+<h1>📈 Compound Growth Calculator</h1>
+<p class="desc">See how small steady growth compounds over time. (Illustration only — real trading returns are never guaranteed.)</p>
+<div class="card">
+<label>Starting amount ($)</label><input id="e1" type="number" value="1000">
+<label>Growth per month (%)</label><input id="e2" type="number" value="5" step="0.1">
+<label>Months</label><input id="e3" type="number" value="12">
+<button onclick="f5()">Calculate Compound Growth</button><div class="o" id="o5">Result will appear here.</div>
+</div>
+<p class="desc" style="font-size:13px">⚠️ Disclaimer: These tools are for education only and are not financial advice. Trading forex, crypto and stocks carries high risk. Always do your own research.</p>
+<footer>Powered by DJ Neshan · <a href="https://neshanrai.blogspot.com">neshanrai.blogspot.com</a></footer>
+</div>
+<script>
+function N(i){var v=parseFloat(document.getElementById(i).value);return isNaN(v)?0:v}
+function F(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function f5(){var st=N('e1'),rt=N('e2'),m=Math.round(N('e3')),o=document.getElementById('o5');if(st<=0||m<=0){o.textContent='Please enter a starting amount and months.';return}var bal=st,L=[];for(var i=1;i<=m;i++){bal=bal*(1+rt/100);if(i<=3||i===m||i%6===0)L.push('Month '+i+': $'+F(bal))}o.textContent=L.join('\n')+'\nFinal: $'+F(bal)+' (growth $'+F(bal-st)+')'}
+</script>
+</body>
+</html>
