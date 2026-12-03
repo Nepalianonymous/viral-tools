@@ -11,6 +11,7 @@
 
 Try the tools right now in your browser:
 
+- 🌐 **Live Demo (GitHub Pages):** https://nepalianonymous.github.io/viral-tools/
 - 🔥 **Viral Tools:** https://neshanrai.blogspot.com/p/viral-tools.html
 - 📈 **Trading Tools:** https://neshanrai.blogspot.com/p/trading-tools.html
 
