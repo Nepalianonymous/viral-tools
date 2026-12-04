@@ -1,0 +1,144 @@
+/* VDJneshan Fun Clubs Global — RKADO-style layer styles
+   Deep purple/navy VDJneshan theme, neon green + pink accents.
+   Scoped under #rkApp so nothing outside the chat is affected. */
+
+#rkApp {
+  grid-column: 1 / -1;
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #1a1030 0%, #0c1220 55%, #160a2e 100%);
+  border: 1px solid rgba(124, 58, 237, 0.45);
+  border-radius: 16px;
+  color: #e8e6f5;
+  font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+#rkApp * { box-sizing: border-box; }
+
+.rk-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, rgba(124,58,237,.35), rgba(255,159,243,.12));
+  border-bottom: 1px solid rgba(124,58,237,.4);
+}
+.rk-title { font-weight: 800; font-size: 15px; color: #fff; }
+.rk-title span { color: #ff9ff3; }
+.rk-room-now { font-size: 12px; font-weight: 700; color: #2ed573; white-space: nowrap; }
+
+.rk-body {
+  display: grid;
+  grid-template-columns: 168px 1fr 210px;
+  gap: 0;
+  min-height: 560px;
+}
+
+/* --- rooms (left) --- */
+.rk-rooms {
+  background: rgba(12, 18, 32, .85);
+  border-right: 1px solid rgba(124,58,237,.3);
+  padding: 10px 8px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.rk-rooms-head { font-size: 12px; font-weight: 800; color: #c4b5fd; padding: 2px 6px 6px; }
+.rk-room-btn {
+  display: flex; align-items: center; gap: 7px; width: 100%;
+  padding: 9px 10px; border-radius: 10px; cursor: pointer;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  color: #e8e6f5; font-size: 13px; font-weight: 600; text-align: left;
+}
+.rk-room-btn:hover { background: rgba(124,58,237,.25); }
+.rk-room-btn.active {
+  background: linear-gradient(135deg, rgba(124,58,237,.55), rgba(255,159,243,.25));
+  border-color: #ff9ff3; color: #fff;
+}
+.rk-room-count {
+  margin-left: auto; font-size: 10px; font-weight: 800; color: #2ed573;
+  background: rgba(46,213,115,.12); border-radius: 8px; padding: 1px 6px;
+}
+.rk-room-unread {
+  font-size: 10px; font-weight: 800; color: #0c1220; background: #ff9ff3;
+  border-radius: 8px; padding: 1px 6px;
+}
+
+/* --- center --- */
+.rk-center { display: flex; flex-direction: column; min-width: 0; }
+.rk-msgs-slot { flex: 1 1 auto; display: flex; min-height: 300px; }
+#rkApp #vnChatMsgs {
+  flex: 1 1 auto; width: 100%;
+  max-height: 62vh; min-height: 300px;
+  overflow-y: auto; padding: 10px 12px;
+}
+/* RKADO-style compact lines for room messages */
+#rkApp .rk-msg {
+  display: block; padding: 3px 6px; margin: 1px 0;
+  font-size: 13px; line-height: 1.45; border-radius: 6px;
+  background: transparent !important; border: none !important;
+}
+#rkApp .rk-msg:hover { background: rgba(255,255,255,.04) !important; }
+#rkApp .rk-time { color: #8a9bb5; font-size: 11px; margin-right: 2px; }
+#rkApp .rk-name { font-weight: 700; }
+#rkApp .rk-colon { color: #8a9bb5; }
+#rkApp .rk-text { color: #f2f0ff; word-break: break-word; }
+#rkApp .rk-sys { text-align: center; color: #c4b5fd; font-size: 12px; padding: 4px 0; }
+
+/* room filtering: legacy messages (no data-rkroom) belong to Global */
+#vnChatMsgs.rk-room-global .vn-msg[data-rkroom] { display: none !important; }
+#vnChatMsgs.rk-room-nepal  .vn-msg:not([data-rkroom="nepal"])  { display: none !important; }
+#vnChatMsgs.rk-room-world  .vn-msg:not([data-rkroom="world"])  { display: none !important; }
+#vnChatMsgs.rk-room-music  .vn-msg:not([data-rkroom="music"])  { display: none !important; }
+#vnChatMsgs.rk-room-games  .vn-msg:not([data-rkroom="games"])  { display: none !important; }
+#vnChatMsgs.rk-room-tech   .vn-msg:not([data-rkroom="tech"])   { display: none !important; }
+#vnChatMsgs.rk-room-fun    .vn-msg:not([data-rkroom="fun"])    { display: none !important; }
+
+.rk-bottom { border-top: 1px solid rgba(124,58,237,.3); padding: 8px 10px; }
+.rk-inputrow { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.rk-inputrow #vnChatInput {
+  flex: 1 1 auto; min-width: 0;
+  background: #0c1220; color: #fff; border: 1px solid rgba(124,58,237,.5);
+  border-radius: 12px; padding: 10px 12px; font-size: 14px;
+}
+.rk-inputrow #vnChatSend {
+  background: linear-gradient(135deg, #2ed573, #128c7e); color: #fff; border: none;
+  border-radius: 12px; padding: 10px 16px; font-weight: 800; cursor: pointer;
+}
+
+/* --- right side --- */
+.rk-side {
+  background: rgba(12, 18, 32, .85);
+  border-left: 1px solid rgba(124,58,237,.3);
+  padding: 10px 8px; overflow-y: auto; max-height: 72vh;
+}
+.rk-users-head { font-size: 12px; font-weight: 800; color: #c4b5fd; padding: 2px 6px 8px; }
+.rk-user {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 6px; border-radius: 8px; font-size: 12px;
+}
+.rk-user:hover { background: rgba(255,255,255,.05); }
+.rk-user-dot { width: 8px; height: 8px; border-radius: 50%; background: #2ed573; flex: none; }
+.rk-user-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk-user-flag { font-size: 11px; }
+.rk-mini-btn {
+  margin-left: auto; background: rgba(124,58,237,.3); border: 1px solid rgba(124,58,237,.5);
+  color: #fff; border-radius: 8px; padding: 2px 7px; cursor: pointer; font-size: 11px;
+}
+.rk-mini-btn + .rk-mini-btn { margin-left: 4px; }
+.rk-call-btn { background: rgba(46,213,115,.25); border-color: rgba(46,213,115,.6); }
+.rk-users-empty { font-size: 11px; color: #8a9bb5; padding: 6px; }
+.rk-side-slot { margin-top: 10px; }
+
+/* old chrome hidden by the layer (never call elements) */
+.rk-hidden { display: none !important; }
+
+/* --- responsive --- */
+@media (max-width: 860px) {
+  .rk-body { grid-template-columns: 1fr; }
+  .rk-rooms {
+    flex-direction: row; flex-wrap: nowrap; overflow-x: auto;
+    border-right: none; border-bottom: 1px solid rgba(124,58,237,.3);
+    padding: 8px;
+  }
+  .rk-rooms-head { display: none; }
+  .rk-room-btn { width: auto; flex: none; padding: 7px 10px; }
+  .rk-side { border-left: none; border-top: 1px solid rgba(124,58,237,.3); max-height: 260px; }
+  #rkApp #vnChatMsgs { max-height: 50vh; }
+}
