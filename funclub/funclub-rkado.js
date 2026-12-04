@@ -1052,6 +1052,20 @@
   }
 
   /* ---------------- init ---------------- */
+  /* v2.1: remove the duplicate "Fun Chat is closed" reopen bar (#vx5ChatOpen)
+     and the chat ✕ close buttons — ONE Fun Clubs Global system only.
+     The vx5 close only hid the panel (calls kept going); hiding its bar and
+     buttons does not touch calling. */
+  function killDupBar() {
+    try {
+      var fc = $('vnFunClub');
+      if (fc && fc.classList.contains('vx5-closed')) fc.classList.remove('vx5-closed');
+      var bar = $('vx5ChatOpen');
+      if (bar) bar.style.display = 'none';
+      var xs = document.querySelectorAll('.vx5-x[data-vx5-close="chat"]');
+      for (var i = 0; i < xs.length; i++) xs[i].style.display = 'none';
+    } catch (e) {}
+  }
   function ready() {
     return !!($('vnChatRoom') && $('vnChatMsgs') && $('vnChatSend') && $('vnChatInput') && window.vx8Chat);
   }
@@ -1061,6 +1075,8 @@
       loadPosts();
       state.pvtRecent = lsGet(LS_PVT, []) || [];
       if (!buildLayout()) return;
+      killDupBar();
+      setInterval(killDupBar, 3000);
       renderRooms();
       renderPosts();
       renderUsers();

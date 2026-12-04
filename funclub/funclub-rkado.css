@@ -290,3 +290,6 @@
   .rk2-posts { max-height: 40vh; }
   .rk2-giftsel { max-width: 110px; }
 }
+/* v2.1: hide duplicate "Fun Chat is closed" reopen bar + chat close buttons */
+#vx5ChatOpen { display: none !important; }
+.vx5-x[data-vx5-close="chat"] { display: none !important; }
