@@ -293,3 +293,146 @@
 /* v2.1: hide duplicate "Fun Chat is closed" reopen bar + chat close buttons */
 #vx5ChatOpen { display: none !important; }
 .vx5-x[data-vx5-close="chat"] { display: none !important; }
+
+/* ================= v3: roles / entry / mod / spin / missions ================= */
+#rkApp { position: relative; }
+
+/* role + level badges */
+.rk3-badge {
+  display: inline-block; font-size: 9px; font-weight: 800; line-height: 1;
+  border-radius: 6px; padding: 2px 5px; margin: 0 2px; vertical-align: middle;
+  border: 1px solid rgba(255,255,255,.25); color: #0c1220; white-space: nowrap;
+}
+.rk3-role-ceo   { background: linear-gradient(135deg, #ffd700, #f9a826); border-color: #ffd700; }
+.rk3-role-md    { background: linear-gradient(135deg, #00d4ff, #4ecdc4); border-color: #00d4ff; }
+.rk3-role-admin { background: linear-gradient(135deg, #ff9ff3, #e056fd); border-color: #ff9ff3; }
+.rk3-role-mod   { background: linear-gradient(135deg, #f9a826, #ff9f43); border-color: #f9a826; }
+.rk3-role-vip   { background: linear-gradient(135deg, #ffe66d, #ffd93d); border-color: #ffe66d; }
+.rk3-lvbadge {
+  display: inline-block; font-size: 9px; font-weight: 800; line-height: 1;
+  border-radius: 6px; padding: 2px 5px; margin: 0 2px; vertical-align: middle;
+  background: rgba(46,213,115,.18); color: #2ed573; border: 1px solid rgba(46,213,115,.5);
+}
+
+/* room topic */
+.rk3-roomtopic {
+  font-size: 12px; color: #ffd700; background: rgba(249,168,38,.1);
+  border: 1px solid rgba(249,168,38,.35); border-radius: 9px;
+  padding: 5px 10px; margin: 0 0 8px; word-break: break-word;
+}
+
+/* entry banners */
+.rk3-entrywrap { position: relative; min-height: 0; }
+.rk3-entry {
+  text-align: center; font-size: 13px; color: #fff;
+  padding: 8px 12px; margin: 0 0 8px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.3);
+  background: linear-gradient(135deg, rgba(124,58,237,.55), rgba(255,159,243,.25));
+  animation: rk3EntryIn .5s ease-out, rk3EntryGlow 1.6s ease-in-out infinite alternate;
+}
+.rk3-entry-ico { font-size: 17px; }
+.rk3-entry-ceo {
+  font-size: 16px; padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(255,215,0,.5), rgba(249,168,38,.35), rgba(255,159,243,.25));
+  border-color: #ffd700; color: #fff8dc;
+  box-shadow: 0 0 22px rgba(255,215,0,.45);
+}
+.rk3-entry-md    { background: linear-gradient(135deg, rgba(0,212,255,.4), rgba(78,205,196,.25)); border-color: #00d4ff; }
+.rk3-entry-admin { background: linear-gradient(135deg, rgba(255,159,243,.4), rgba(224,86,253,.25)); border-color: #ff9ff3; }
+.rk3-entry-vip   { background: linear-gradient(135deg, rgba(255,230,109,.35), rgba(255,217,61,.2)); border-color: #ffe66d; }
+@keyframes rk3EntryIn {
+  from { transform: translateY(-14px) scale(.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes rk3EntryGlow {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.25); }
+}
+
+/* reply quote + message action buttons */
+#rkApp .rk3-quote {
+  display: block; font-size: 11px; color: #c4b5fd;
+  border-left: 3px solid rgba(124,58,237,.7); padding: 2px 7px; margin: 2px 0 3px;
+  background: rgba(124,58,237,.12); border-radius: 0 6px 6px 0; word-break: break-word;
+}
+#rkApp .rk3-msgacts { float: right; opacity: .55; }
+#rkApp .rk-msg:hover .rk3-msgacts { opacity: 1; }
+#rkApp .rk3-actbtn {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  color: #c4b5fd; border-radius: 7px; padding: 1px 6px; margin-left: 4px;
+  cursor: pointer; font-size: 11px;
+}
+
+/* mod UI */
+.rk3-modbtn { background: rgba(249,168,38,.2); border-color: rgba(249,168,38,.55); }
+.rk3-modhead { font-size: 12px; font-weight: 800; color: #ffd700; margin: 8px 0 6px; }
+.rk3-modbtns { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.rk3-danger { background: rgba(255,71,87,.22) !important; border-color: rgba(255,71,87,.6) !important; }
+.rk3-promote { display: flex; align-items: center; gap: 6px; margin: 6px 0; font-size: 12px; color: #c4b5fd; flex-wrap: wrap; }
+.rk3-popmod { margin-top: 10px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 4px; width: 100%; }
+.rk3-modlist { display: flex; flex-direction: column; gap: 4px; max-height: 30vh; overflow-y: auto; }
+.rk3-logrow {
+  font-size: 11px; color: #e8e6f5; padding: 5px 8px; border-radius: 8px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.rk3-logact { font-weight: 800; color: #ffd700; text-transform: uppercase; font-size: 10px; }
+.rk3-logby { color: #8a9bb5; margin-left: auto; }
+
+/* banned overlay (inside #rkApp only — never covers call DOM) */
+.rk3-blocked {
+  position: absolute; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(3,5,12,.86); border-radius: 16px; padding: 16px;
+}
+.rk3-blocked-card {
+  text-align: center; font-size: 15px; color: #ffb3c1; line-height: 1.6;
+  padding: 20px 22px; border-radius: 16px;
+  background: linear-gradient(160deg, #3a0d1c, #160a2e);
+  border: 1px solid rgba(255,71,87,.6);
+}
+.rk3-blocked-card span { font-size: 12px; color: #c4b5fd; }
+
+/* daily spin */
+.rk3-spinwrap {
+  display: flex; align-items: center; gap: 14px; padding: 10px 12px;
+  border-radius: 14px; background: rgba(255,255,255,.04);
+  border: 1px solid rgba(249,168,38,.4); margin-bottom: 10px;
+}
+.rk3-wheel {
+  width: 84px; height: 84px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center; font-size: 34px;
+  background: conic-gradient(#ffd700 0 45deg, #ff9ff3 45deg 90deg, #00d4ff 90deg 135deg,
+    #2ed573 135deg 180deg, #f9a826 180deg 225deg, #a78bfa 225deg 270deg,
+    #ff6b81 270deg 315deg, #ffe66d 315deg 360deg);
+  border: 3px solid rgba(255,255,255,.5);
+  box-shadow: 0 0 16px rgba(249,168,38,.4);
+}
+.rk3-spinmeta { display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+.rk3-spindone { font-size: 12px; color: #2ed573; font-weight: 700; }
+
+/* missions */
+.rk3-mission {
+  display: flex; align-items: center; gap: 9px; padding: 7px 10px;
+  border-radius: 11px; background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08); margin-bottom: 6px; font-size: 12px;
+}
+.rk3-mission.done { border-color: rgba(46,213,115,.55); background: rgba(46,213,115,.08); }
+.rk3-mission-label { flex: 1 1 auto; min-width: 0; }
+.rk3-mission-bar {
+  flex: 0 0 90px; height: 8px; border-radius: 5px; overflow: hidden;
+  background: rgba(255,255,255,.1);
+}
+.rk3-mission-bar > span {
+  display: block; height: 100%;
+  background: linear-gradient(90deg, #2ed573, #00d4ff);
+}
+.rk3-mission-num { font-weight: 800; color: #c4b5fd; font-size: 11px; }
+
+/* CEO settings */
+.rk3-settings { display: flex; flex-direction: column; gap: 8px; }
+.rk3-settings label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #c4b5fd; font-weight: 700; }
+.rk3-settings input {
+  background: #0c1220; color: #fff; border: 1px solid rgba(124,58,237,.5);
+  border-radius: 10px; padding: 8px 11px; font-size: 13px;
+}
